@@ -2,6 +2,9 @@
 % Change course data in a local copy of course-settings-example.tex.
 \begingroup
 
+% Leave the receipt date blank for the lecturer unless set in local settings.
+\providecommand{\CoverDateReceived}{}
+
 \newcommand{\CoverStudentRows}{}
 \newcommand{\CoverStudent}[2]{%
   \appto\CoverStudentRows{& & {#1} & {#2} \\}}
@@ -67,12 +70,13 @@
         colsep=5.40bp, rowsep=0pt,
         column{1}={rightsep=0.40bp}, column{2}={leftsep=3.64bp,rightsep=3.64bp},
         column{3}={leftsep=5.18bp,rightsep=5.62bp},
-        rows={m,ht=18.00bp}, row{1-6}={ht=21.62bp,abovesep=1.85bp,belowsep=-1.85bp},
-        row{8-Y}={abovesep=1.90bp,belowsep=-1.90bp}, row{Z}={ht=18.43bp},
+        % X is the last student, Y the receipt date and Z the gap before feedback.
+        rows={m,ht=18.00bp}, row{1-6,Y}={ht=21.62bp,abovesep=1.85bp,belowsep=-1.85bp},
+        row{8-X}={abovesep=1.90bp,belowsep=-1.90bp}, row{Z}={ht=18.43bp},
         % Allow the merged value cells to wrap inside the original ruled area.
-        cell{1-7}{3}={c=2}{l,wd=260bp}, row{8}={halign=c}, cell{8}{1}={l},
+        cell{1-7,Y}{3}={c=2}{l,wd=260bp}, row{8}={halign=c}, cell{8}{1}={l},
         hline{2-Y}={3-4}{0.48bp},
-        vline{3,4}={8-Y}{0.48bp}, vline{5}={8-Z}{0.48bp},
+        vline{3-5}={8-X}{0.48bp},
       }
         Course Code         & : & \CoverCourseCode & \\
         Course Name         & : & \CoverCourseName & \\
@@ -83,6 +87,7 @@
                             &   &                  & \\
         \raisebox{1.08bp}{Prepared by} & : & Student ID & Student Name \\
         \CoverStudentRows
+        Date Received       & : & \CoverDateReceived & \\
                             &   &                  &
       \end{tblr}}%
     \hbox{\CoverFeedbackBox}}}
